@@ -123,6 +123,26 @@ The reference implementation is dependency-free and includes minimal role contro
 | `PROVIDER_ROLE` | Publish original NAV snapshots and corrections for its own snapshots |
 | `CONFIG_ROLE` | Set stream NAV basis, staleness configuration, and aggregation configuration |
 
+In this reference implementation, `PROVIDER_ROLE` is contract-wide, not scoped
+to a `(subjectId, currency)` stream. A provider granted this role can publish to
+any configured stream on that oracle. Separate streams do not imply separate
+provider permissions.
+
+### Deployment examples
+
+- **Single issuer:** Deploy one oracle instance, assign its administrators,
+  providers, and configurers, and configure the issuer's streams. All providers
+  granted the role can publish to every configured stream in that instance.
+- **Multiple issuers:** Deploy a separate oracle instance for each issuer, with
+  independently configured administrators, providers, and configurers. A role
+  granted on one instance does not grant permissions on another.
+
+A shared oracle that needs different providers for different streams requires
+an implementation with more granular authorization. Revoking a provider's role
+does not invalidate existing snapshots; an authorized administrator must
+separately invalidate terminal snapshots that should no longer participate in
+current queries.
+
 ## Stream NAV Basis
 
 `navBasis` is stream-level configuration, not provider-selected data. Before
