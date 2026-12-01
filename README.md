@@ -454,6 +454,8 @@ The correction and supersession mechanisms in the document bundle anchor, impact
 
 The NAV oracle is a permissioned oracle. `PROVIDER_ROLE` holders are trusted to publish accurate NAV data. Quorum and deviation detection reduce the impact of a single compromised provider but do not eliminate it. Consumers should configure quorum thresholds and deviation limits appropriate to their trust assumptions.
 
+In the NAV reference implementation, `PROVIDER_ROLE` applies to the whole oracle instance, not to individual streams. See the [NAV oracle access control and deployment guidance](./packages/erc-nav-oracle/README.md#access-control) when configuring providers or serving multiple issuers.
+
 ### Staleness
 
 `latestNAVStatus` in the NAV oracle returns explicit staleness flags. Consumers must check staleness before acting on NAV data. A stale feed must not be used for settlement or margin calculations without explicit operator override.
